@@ -8,10 +8,13 @@
   "enable_gpu": false,
   "enable_internet": false,
   "dataset_sources": [
-    "masayakawamata/s6e11-gpt2-target-first-oof/2"
+    "masayakawamata/s6e11-gpt2-target-first-oof/2",
+    "aikoog/fraudlab-offline-cp313-wheels/1"
   ],
   "competition_sources": [
     "playground-series-s6e11"
   ],
-  "kernel_sources": []
+  "kernel_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+  "docker_image_pinning_type": "original"
 }

@@ -6,8 +6,12 @@ import hashlib
 import importlib.util
 import json
 import lzma
+import os
 from pathlib import Path
+import sys
 from unittest.mock import patch
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,6 +133,36 @@ def test_source_limit_is_enforced_before_delivery():
         assert "exceeds Kaggle limit" in str(error)
     else:
         raise AssertionError("An oversized source must be rejected locally.")
+
+
+def test_offline_runtime_checks_input_bytes_and_propagates_install_path(tmp_path, monkeypatch):
+    wheel = tmp_path / "input/datasets/owner/fraudlab-runtime/lightgbm.whl"
+    wheel.parent.mkdir(parents=True)
+    body = b"expected wheel bytes"
+    wheel.write_bytes(body)
+    runtime = {
+        "dataset": "owner/fraudlab-runtime/1",
+        "versions": {"lightgbm": "4.7.0"},
+        "wheel_sha256": {wheel.name: hashlib.sha256(body).hexdigest()},
+    }
+    source = notebook_export.runtime_wheel_cell(runtime)
+    destination = tmp_path / "temp/fraudlab-runtime"
+    paths = {"/kaggle/input": tmp_path / "input", "/kaggle/temp/fraudlab-runtime": destination}
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    monkeypatch.setenv("PYTHONPATH", "inherited")
+
+    with patch("importlib.metadata.version", side_effect=["4.6.0", "4.7.0"]), patch("subprocess.run") as install:
+        exec(source, {"Path": paths.__getitem__})
+    arguments = install.call_args.args[0]
+    assert {"--isolated", "--no-index", "--no-deps", str(wheel), str(destination)} <= set(arguments)
+    assert sys.path[0] == str(destination)
+    assert os.environ["PYTHONPATH"].split(os.pathsep) == [str(destination), "inherited"]
+
+    wheel.write_bytes(b"altered")
+    with patch("importlib.metadata.version", return_value="4.6.0"), patch("subprocess.run") as install:
+        with pytest.raises(ValueError, match="SHA-256"):
+            exec(source, {"Path": paths.__getitem__})
+        install.assert_not_called()
 
 
 def test_archive_extracts_the_exact_sources_without_importing_them(tmp_path, monkeypatch):

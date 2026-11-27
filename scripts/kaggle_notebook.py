@@ -141,6 +141,52 @@ def tokenizer_cell(recipe: dict) -> str:
     )
 
 
+def runtime_wheel_cell(runtime: dict) -> str:
+    """Install exact wheels from a read-only Kaggle input when the base image differs."""
+    return (
+        "RUNTIME = " + pprint.pformat(runtime, width=100, sort_dicts=False) + "\n"
+        + dedent("""
+        import hashlib
+        import importlib.metadata as package_metadata
+        import os
+        import subprocess
+        import sys
+
+        def installed_version(package):
+            try:
+                return package_metadata.version(package)
+            except package_metadata.PackageNotFoundError:
+                return None
+
+        expected = RUNTIME['versions']
+        if any(installed_version(package) != version for package, version in expected.items()):
+            owner, slug, _ = RUNTIME['dataset'].split('/')
+            root = Path('/kaggle/input')
+            candidates = (root / 'datasets' / owner / slug, root / slug)
+            files = RUNTIME['wheel_sha256']
+            directory = next((path for path in candidates
+                              if all((path / name).is_file() for name in files)), None)
+            if directory is None:
+                raise FileNotFoundError(f'Adicione o input de dependências {RUNTIME["dataset"]}.')
+            for filename, digest in files.items():
+                if hashlib.sha256((directory / filename).read_bytes()).hexdigest() != digest:
+                    raise ValueError(f'Dependência com SHA-256 inesperado: {filename}')
+            destination = Path('/kaggle/temp/fraudlab-runtime')
+            subprocess.run([sys.executable, '-m', 'pip', '--isolated', 'install',
+                            '--no-index', '--no-deps', '--no-compile', '--upgrade',
+                            '--target', str(destination),
+                            *[str(directory / filename) for filename in files]], check=True)
+            sys.path.insert(0, str(destination))
+            inherited = os.environ.get('PYTHONPATH')
+            os.environ['PYTHONPATH'] = str(destination) + (os.pathsep + inherited if inherited else '')
+        versions = {package: installed_version(package) for package in expected}
+        if versions != expected:
+            raise RuntimeError(f'Dependências incompatíveis: {versions}')
+        print({'offline_runtime': versions})
+        """)
+    )
+
+
 def protocol(path: Path | None) -> tuple[dict, dict, dict]:
     configs = {model: dict(config) for model, config in CONFIGS.items()}
     record = {
@@ -216,6 +262,7 @@ def make_notebook(
 ) -> tuple[dict, dict[str, bytes]]:
     cells = []
     hybrid = record.get("phase") == "exploratory_full_data_cv"
+    runtime = record.get("offline_runtime")
 
     def cell(kind: str, text: str, metadata: dict | None = None) -> None:
         value = {
@@ -235,7 +282,11 @@ def make_notebook(
             if hybrid
             else "# FraudLab · protocolo próprio reproduzível\n\n"
         )
-        + "**Esta versão foi salva sem execução no Kaggle.** As células não contêm resultados de uma execução nesta plataforma. Os treinamentos locais e as submissões realmente processadas estão documentados no [repositório público e suas evidências](https://github.com/aikolopes-DS/fraudlab). O ranking é uma observação datada e provisória.\n\n"
+        + (
+            "Cada execução do baseline gera suas próprias métricas e arquivos. Os treinamentos locais e as submissões processadas estão documentados no [repositório e suas evidências](https://github.com/aikolopes-DS/fraudlab). O ranking é uma observação datada e provisória.\n\n"
+            if runtime else
+            "**Esta versão foi salva sem execução no Kaggle.** As células não contêm resultados de uma execução nesta plataforma. Os treinamentos locais e as submissões realmente processadas estão documentados no [repositório público e suas evidências](https://github.com/aikolopes-DS/fraudlab). O ranking é uma observação datada e provisória.\n\n"
+        )
         + (
             "As seções 1–6 preservam o **baseline histórico R18/R20 executável**: offset próprio com BPE, frequência, pooling e oito interações, além do LightGBM próprio. Executam CV estratificada 5/42 e, depois, dois refits em todos os rótulos conforme a R20. Seus pesos são **56,25% offset / 18,75% LGB / 25% GPT-2 de Masaya Kawamata**. **Esse baseline não é a receita selecionada atual.** O apêndice R23 disponibiliza separadamente o código próprio atualizado e seus comandos, sem executar treinamento ou inferência.\n\nO GPT-2 foi treinado pelo autor externo. Refits não fabricam OOF nem AUC nova; a reserva antiga não é independente destes protocolos. Código próprio MIT; previsões externas v2 CC BY 4.0. Tokenizador e vocabulários oficiais GPT-2: OpenAI. Dados sob os termos da competição."
             if hybrid
@@ -244,7 +295,12 @@ def make_notebook(
     )
     cell(
         "markdown",
-        f"## 1. Fonte fixada e execução offline\n\nRevisão [{revision}](https://github.com/aikolopes-DS/fraudlab/tree/{revision}). Cada módulo abaixo é exportado com `git show` dessa revisão; os hashes conferem a integridade. Não há `pip install`, clone remoto ou execução de código de treinamento de terceiros. O notebook usa as bibliotecas já instaladas na imagem Kaggle; o preflight interrompe se forem incompatíveis. "
+        f"## 1. Fonte fixada e execução offline\n\nRevisão [{revision}](https://github.com/aikolopes-DS/fraudlab/tree/{revision}). Cada módulo abaixo é exportado com `git show` dessa revisão. Os hashes conferem a integridade. "
+        + (
+            f"O [input de dependências](https://www.kaggle.com/datasets/{runtime['dataset'].rsplit('/', 1)[0]}) disponibiliza wheels oficiais do PyPI. Quando a imagem não traz as versões exatas, as células conferem os SHA-256 e instalam os wheels em um diretório temporário com a rede desativada. "
+            if runtime else
+            "O notebook usa as bibliotecas instaladas na imagem Kaggle e confere a compatibilidade antes do treino. "
+        )
         + (
             "Os 22 módulos vêm do core 8a1c7fd. Os dois vocabulários oficiais estão incorporados, comprimidos e fixados por SHA-256; o cache é preparado antes da tokenização, sem rede. tiktoken 0.14.0 e regex 2026.9.29 são obrigatórios. As previsões externas vêm de um input v2 com hashes fixados. Não é necessária GPU."
             if hybrid
@@ -252,6 +308,8 @@ def make_notebook(
         ),
     )
     cell("code", "from pathlib import Path\nPath('fraudlab').mkdir(exist_ok=True)\n")
+    if runtime:
+        cell("code", runtime_wheel_cell(runtime), {"fraudlab_scope": "offline_runtime"})
     files = {}
     sources = (
         git_bytes("ls-tree", "-r", "--name-only", revision, "src/fraudlab")
@@ -1047,6 +1105,11 @@ def main() -> None:
             "recipe": recipe,
         }
         dataset_sources = [recipe["public_component"]["predictions_download_ref"]]
+        runtime_path = recipe_path.with_name("runtime-wheels.json")
+        if runtime_path.is_file():
+            runtime = json.loads(runtime_path.read_text(encoding="utf-8"))
+            record["offline_runtime"] = runtime
+            dataset_sources.append(runtime["dataset"])
     notebook, sources = make_notebook(revision, configs, hashes, record)
     checks = verify(notebook, sources)
     output = ROOT / "notebooks"
@@ -1078,6 +1141,8 @@ def main() -> None:
         competition_sources=["playground-series-s6e11"],
         kernel_sources=[],
     )
+    if runtime := record.get("offline_runtime"):
+        metadata.update(docker_image=runtime["image"], docker_image_pinning_type="original")
     metadata_path.write_bytes((json.dumps(metadata, indent=2) + "\n").encode("utf-8"))
     print(
         json.dumps(

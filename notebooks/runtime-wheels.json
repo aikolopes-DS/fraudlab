@@ -1,0 +1,14 @@
+{
+  "dataset": "aikoog/fraudlab-offline-cp313-wheels/1",
+  "image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+  "versions": {
+    "lightgbm": "4.7.0",
+    "regex": "2026.9.29",
+    "tiktoken": "0.14.0"
+  },
+  "wheel_sha256": {
+    "lightgbm-4.7.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "d23e922acd891e77212e4d0fbcee9ba973c96dee479491341d05ba595357ebb7",
+    "regex-2026.9.29-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "d49c18f1ea294cf4adde2e5ac256e98c82ea9d708462ce4bf799dffa7cfe8a2c",
+    "tiktoken-0.14.0-cp313-cp313-manylinux_2_28_x86_64.whl": "26e60f6a956ee171ab728b37b8439905d7ea1db435c30f9822f291e9861c861d"
+  }
+}
