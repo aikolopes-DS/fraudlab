@@ -24,11 +24,10 @@ a escuta humana ou reprodução contínua integral; o reconhecimento automático
 errou nomes e números em amostras, por isso os registros e as legendas do roteiro
 são as referências. No HTML a 390px, fórmulas longas podem exigir paisagem ou zoom.
 
-O [notebook V7](https://www.kaggle.com/code/aikoog/fraudlab-reproducible-neural-fraud-detection)
-foi salvo publicamente e [conferido por readback integral](../evidence/notebook-v7.json):
-45 células, 49 arquivos de fonte reconstituídos, contagens e outputs vazios.
-Ele preserva o baseline executável R18/R20 e um apêndice de fontes R23;
-não houve treinamento na nuvem.
+O notebook V8 público inclui as dependências offline fixadas por hash. Uma
+cópia privada de fonte idêntica executou o baseline R18/R20 no Kaggle. A leitura
+da V8 pública confirmou as 46 células e o apêndice que exporta as fontes da R23.
+[Notebook](https://www.kaggle.com/code/aikoog/fraudlab-reproducible-neural-fraud-detection) · [Evidências](../evidence/recheck-2026-11-27.json)
 
 A [v0.3 histórica](https://github.com/aikolopes-DS/fraudlab/releases/tag/v0.3.0)
 preserva a R10 em 139 slides, 54min51s e 738 legendas, com submissão 58470267 e

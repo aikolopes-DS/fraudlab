@@ -1,0 +1,190 @@
+{
+  "date_sao_paulo": "2026-11-27",
+  "competition": {
+    "source": "https://www.kaggle.com/competitions/playground-series-s6e11/leaderboard",
+    "method": "Official authenticated Kaggle CLI and SDK. Account rank and team count from the entered competitions list. Submission status, public score and selection from the account submissions API.",
+    "observed_at_sao_paulo": "2026-11-27T14:38:42.649719-03:00",
+    "deadline_sao_paulo": "2026-11-30T20:59:00-03:00",
+    "account_has_entered": true,
+    "processed_submissions": 12,
+    "first_positions_reached": false,
+    "best_submission": {
+      "id": 58490653,
+      "run": "R23",
+      "status": "COMPLETE",
+      "public_roc_auc": 0.95183,
+      "public_rank": 1023,
+      "teams": 3353,
+      "private_roc_auc": null,
+      "official_downloaded_csv_bytes": 8858042,
+      "official_downloaded_csv_sha256": "937dc4dd355229bc49fda67c3099ea97867a23fb9c9bbe97a2bf57fae6cf24de",
+      "official_download_matches_local_file": true
+    },
+    "later_account_rank": {
+      "observed_at_sao_paulo": "2026-11-27T15:26:46.4681134-03:00",
+      "public_rank": 1024,
+      "teams": 3359,
+      "method": "Repeated official entered-competitions and submissions queries. The best submission and public score were confirmed again."
+    },
+    "final_selection": {
+      "observed_at_sao_paulo": "2026-11-27T14:39:52.832678-03:00",
+      "official_rules": "https://www.kaggle.com/competitions/playground-series-s6e11/rules",
+      "rule_sections": ["2.2b", "3.18c", "3.18e"],
+      "manual_submission_ids": [],
+      "automatic_selection_applies_if_unspecified": true,
+      "manual_selection_changed": false,
+      "private_ranking_available": false
+    }
+  },
+  "presentation": {
+    "release": "https://github.com/aikolopes-DS/fraudlab/releases/tag/v0.4.0",
+    "published_release_source": "17d43d70641f6cda4d09f2a797f633450dba42ec",
+    "release_rechecked_at_utc": "2026-11-27T17:39:48.272658+00:00",
+    "full_anonymous_download_and_sha256_verified_assets": 4,
+    "delivery_zip_bytes": 113698088,
+    "delivery_zip_sha256": "d6c8b11cd0c796da7829fae5802285dae22c9850f81da2edd992c1ae182d553c",
+    "delivery_files_verified_against_manifest": 471,
+    "offline_check": "Opened the extracted ENTREGA.html in Chromium at 1440x900 and 390x844. Tested slide navigation and start/seek of the packaged MP4.",
+    "site": "https://aikolopes-fraudlab.aikol9pes.chatgpt.site",
+    "site_rechecked_at_sao_paulo": "2026-11-27T14:36:34.889879-03:00",
+    "public_check": "Anonymous desktop and mobile Chromium. Verified 198 slides and their controls, 1181 caption cues, sampled video playback and seeks at 11 desktop positions and 1 mobile position, with no JavaScript errors or overflow in the tested views.",
+    "full_human_viewing_or_listening_performed": false,
+    "published_snapshot": "round23-public.json"
+  },
+  "software": {
+    "tested_revision": "47b596df61aa6f4a2d0cfc455ac90a828a7ac38a",
+    "ci": "https://github.com/aikolopes-DS/fraudlab/actions/runs/44229376635",
+    "local_command": "python -m pytest tests presentation site/test_build.py -q -rs",
+    "local_passed": 369,
+    "local_subtests_passed": 81,
+    "notebook_compatibility_change": {
+      "revision": "325fd641410cf8fda64b94c0136ce1c1bf641d34",
+      "ci": "https://github.com/aikolopes-DS/fraudlab/actions/runs/46045043817",
+      "ci_passed": true,
+      "local_passed": 370,
+      "local_subtests_passed": 81
+    },
+    "r23_inference": {
+      "recorded_at_utc": "2026-11-27T17:38:31.065297+00:00",
+      "plan": "round23-plan.json",
+      "auditor_sha256": "5c647c70819bf36debd8f2acd6532872dac4290db93af9227ba0907f33f37181",
+      "checkpoints_reloaded_on_cpu": ["offset", "lightgbm", "realmlp"],
+      "official_test_rows_per_checkpoint": 1024,
+      "max_abs_error_vs_saved_predictions": 1.1920928955078125e-07,
+      "official_csv_rows_recomputed_from_all_four_saved_components": 299984,
+      "formula_max_abs_error": 2.220446049250313e-16,
+      "new_training": false,
+      "full_test_batch_replay": {
+        "recorded_at_utc": "2026-11-27T18:10:22.480579+00:00",
+        "official_test_rows_predicted_per_checkpoint": 299984,
+        "device": "CPU",
+        "max_abs_error_per_checkpoint": {"offset": 7.632783294297951e-17, "lightgbm": 0.0, "realmlp": 1.7881393432617188e-07},
+        "external_component": "Pinned GPT-2 v2 probabilities reused for the official test IDs",
+        "weighted_max_abs_error_against_the_submitted_csv": 2.8870999813079834e-08,
+        "elapsed_seconds": 34.407
+      }
+    }
+  },
+  "notebook": {
+    "source": "https://www.kaggle.com/code/aikoog/fraudlab-reproducible-neural-fraud-detection",
+    "v7_local_replay": {
+      "checked_at_utc": "2026-11-27T17:49:17.867269+00:00",
+      "full_code_cells_executed": 36,
+      "scope": "Official CSVs and pinned external prediction arrays. Local runner mapped Kaggle paths and applied the writefile magic's exact file bytes; the model cells were unchanged.",
+      "r18_cv_roc_auc": 0.9516524825255244,
+      "r18_cv_auc_matches_historical": true,
+      "r18_oof_rows": 699960,
+      "validated_rows_per_csv": 299984,
+      "r20_refit_roc_auc": null,
+      "r20_oof_rows": 0,
+      "r20_local_csv_sha256": "e7b8d7aec7f65f90e75a8d2707c4c044be3dcd5bce375f231cf7d7ea525d6064",
+      "local_execution_manifest_sha256": "91b00a73fb666b15204b9900704f61f0ce855707ca0c303c1a89df35910e0c37"
+    },
+    "v7_kaggle_environment": {
+      "image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+      "python_abi": "CPython 3.13 on Linux amd64",
+      "method": "The image pin comes from official V7 metadata. The registry audit hashed the OCI package layers and inspected requirement files and package metadata. No V7 cloud execution was attempted.",
+      "registry_layer_audit_sha256": "0dcd6beb377f8b480198051a2d47059a0ef985cb9c9bb77a74d38e9bd4d65fb8",
+      "image_versions": {"lightgbm": "4.6.0", "regex": "2025.11.3", "tiktoken": "0.14.0"},
+      "notebook_versions": {"lightgbm": ">=4.7,<5", "regex": "2026.9.29", "tiktoken": "0.14.0"}
+    },
+    "offline_dependency_dataset": {
+      "source": "https://www.kaggle.com/datasets/aikoog/fraudlab-offline-cp313-wheels/versions/1",
+      "pinned_wheels": "../notebooks/runtime-wheels.json",
+      "source_packages": ["https://pypi.org/project/lightgbm/4.7.0/", "https://pypi.org/project/regex/2026.9.29/", "https://pypi.org/project/tiktoken/0.14.0/"],
+      "verified": "Downloaded each complete wheel from PyPI and checked SHA-256, payload records and bundled licenses. Downloaded all three from the published Kaggle dataset without authentication and matched bytes by SHA-256."
+    },
+    "v8_kaggle_execution": {
+      "scope": "Private copy of the published V8 source. Executed the R18 CV, the R20 full-data refits and the R23 source-export appendix on Kaggle CPU with internet disabled.",
+      "private_execution_version": 1,
+      "status": "COMPLETE",
+      "verified_source_sha256": "79cb7a7352187ca01ce00ffeef6325d8c9c86109561e13068f3e9e7eabe1f5dd",
+      "mounted_wheels_installed": {"lightgbm": "4.7.0", "regex": "2026.9.29", "tiktoken": "0.14.0"},
+      "r18_cv_roc_auc": 0.9516524825255244,
+      "r18_own_fold_fits": 10,
+      "r18_oof_rows_verified": 699960,
+      "r20_own_full_data_fits": 2,
+      "r20_refit_roc_auc": null,
+      "r20_oof_rows": 0,
+      "verified_ids_in_each_downloaded_csv": 299984,
+      "independent_audit": {
+        "checked_at_utc": "2026-11-27T18:28:23.106013+00:00",
+        "manifest_input_hashes_verified": 24,
+        "manifest_output_hashes_verified": 18,
+        "max_probability_blend_error": 3.3306690738754696e-16,
+        "refit_checkpoints_hashed": 2,
+        "notebook_reload_rows_per_refit_checkpoint": 1024,
+        "r23_appendix_files_verified": 27
+      },
+      "official_output_sha256": {
+        "submission-cv.csv": "645911964237fbfce66dbcecd738bfb76cdd31c0c6ac93f07a341318479c6c8a",
+        "submission.csv": "f378aa2c4a096e753f36fb94d4dc2edff9d1aa7c552d45f004b17f0e28e3dbf0",
+        "notebook-execution-manifest.json": "015f1c4404fb1ad473d25132a6e10f2ed32fe947cc64a732d9725a1efee3af2c"
+      },
+      "r23_scope": "Source export and hash checks only",
+      "competition_submission_sent": false
+    },
+    "v8_public_readback": {
+      "observed_at_utc": "2026-11-27T18:27:45.575516+00:00",
+      "version": 8,
+      "public": true,
+      "readback_sha256": "c4b7a232e0213fbda540912c982da67cd106120f1d1914bdadbb2ce038778617",
+      "all_source_cells_match_private_verified_execution": true,
+      "comparison_normalization": "Joined notebook source lines and normalized equivalent fractional timestamp serialization.",
+      "code_cells": 37,
+      "total_cells": 46,
+      "exported_pinned_source_files": 49,
+      "source_payload_bytes": 995031,
+      "image_matches_private_execution": true,
+      "inputs_present": ["playground-series-s6e11", "masayakawamata/s6e11-gpt2-target-first-oof", "aikoog/fraudlab-offline-cp313-wheels"],
+      "published_without_execution_outputs": true
+    }
+  },
+  "r24_exploratory_comparison": {
+    "frozen_at_utc": "2026-11-27T17:37:44.1714694Z",
+    "source_revision": "47b596df61aa6f4a2d0cfc455ac90a828a7ac38a",
+    "plan_sha256": "94d61ec48676484bb5ad77667a4bf8f1ab00125531d5ad8484c95781d2c841a5",
+    "hypothesis": "The previously audited nested stack may complement R22 despite a lower standalone public score because its linear meta-learner mixes different component families.",
+    "reference_run": "round22-realmlp-offset025-public25",
+    "nested_run": "round21-nested-public25",
+    "probability_weights": [0.8, 0.2],
+    "minimum_roc_auc_delta_exclusive": 0.0001,
+    "minimum_improved_folds": 4,
+    "independent_holdout": false,
+    "oof_rows": 699960,
+    "source_oof_sha256": {
+      "round22-realmlp-offset025-public25": "7949cb49208efd3b4879e3ff8e22425f588bd96c6d22e7c1a12ea705739b135d",
+      "round21-nested-public25": "9a424a0ec547782b6a1ca756fb20b229222699becc281d42d2afc98a5ded6da5"
+    },
+    "candidate_oof_sha256": "9c3c14a75a7d7bc048535cfa130202ee9d2fc76e255384004acbcf0dc4107508",
+    "oof_formula_max_abs_error": 2.220446049250313e-16,
+    "reference_roc_auc": 0.9517074903582017,
+    "candidate_roc_auc": 0.9517062652798512,
+    "delta": -1.2250783504308416e-06,
+    "candidate_fold_scores": [0.9508169815557979, 0.952114451473732, 0.9567510564386877, 0.9518945127207586, 0.947057292566131],
+    "improved_folds": 1,
+    "passed": false,
+    "new_training": false,
+    "new_submission": false
+  }
+}
